@@ -1,6 +1,14 @@
 # preflight
 
+[![PyPI version](https://img.shields.io/pypi/v/preflight-sci.svg)](https://pypi.org/project/preflight-sci/)
+[![Python versions](https://img.shields.io/pypi/pyversions/preflight-sci.svg)](https://pypi.org/project/preflight-sci/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Tests](https://img.shields.io/badge/tests-20%20passing-brightgreen.svg)](tests)
+
 **Lock your analysis before you look, and abstain when you can't answer honestly.**
+
+> Install: `pip install preflight-sci` · import as `import preflight`
+> (the `preflight` name was taken on PyPI; the import name is unchanged).
 
 A tiny, dependency-light Python toolkit (numpy only) for the honest core of quantitative
 science. It doesn't run your experiment or pick your model — it makes the *rigor* explicit

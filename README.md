@@ -31,6 +31,15 @@ reusable core of an identifiability-first research method: decide the analysis u
 it, propagate all the uncertainty, and say "I don't know" out loud when the data don't
 support a call. That discipline is what keeps a result trustworthy — and it's domain-agnostic.
 
+## Used in a real study
+
+`preflight` is the reusable core extracted from an identifiability-first study of
+extracellular-vesicle-borne Wnt signalling in the idiopathic pulmonary fibrosis (IPF) alveolar
+niche. The study's analysis code and locked result artefacts — the concrete estimators built on
+top of `preflight` — are openly available at
+**[AKULA-PRASAD/ipf-ev-wnt-analysis](https://github.com/AKULA-PRASAD/ipf-ev-wnt-analysis)**. The
+accompanying manuscript is in preparation (preprint link to be added).
+
 ## Install
 
 ```bash

@@ -22,8 +22,12 @@ Legend: 🧑 = you must do it (account / credentials / external publish — owne
 
 ## 1. Finalize package metadata (⚙️, before first build)
 
-The current `pyproject.toml` is minimal but valid. Recommended additions (none expose your
-email — author is name-only on purpose):
+> ✅ **Applied.** `pyproject.toml` now has `authors` (name only), `classifiers`,
+> `[project.urls]`, and `license-files = ["LICENSE"]`; `build-system` requires
+> `setuptools>=77` (needed for the SPDX `license` string + `license-files`). Verified:
+> `python -m build` succeeds and `twine check` passes both artifacts.
+
+The block that was applied (none exposes your email — author is name-only on purpose):
 
 ```toml
 [project]
@@ -32,7 +36,8 @@ authors = [{ name = "Prasad Akula" }]      # name only — no email, keeps it pr
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
+    # NOTE: no "License :: OSI Approved :: MIT License" classifier — we use the SPDX
+    # `license = "MIT"` string (PEP 639), and modern setuptools rejects having both.
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",
     "Topic :: Scientific/Engineering",
@@ -96,8 +101,8 @@ deactivate
 **Option A — Trusted Publishing via GitHub Actions (recommended, no stored secrets).**
 - [ ] 🧑 On PyPI: project → *Publishing* → add a **trusted publisher** pointing at
       `AKULA-PRASAD/preflight`, workflow `release.yml`, environment `pypi`.
-- [ ] ⚙️ Add `.github/workflows/release.yml` that builds and runs
-      `pypa/gh-action-pypi-publish` on a tag push (I can draft this for you).
+- [x] ⚙️ `.github/workflows/release.yml` is **in the repo** — on a `v*` tag it installs,
+      runs the tests, builds, `twine check`s, then publishes via OIDC (no stored token).
 - [ ] 🧑 Push a tag (step 6) — the workflow publishes automatically.
 
 **Option B — Manual upload with an API token.**
